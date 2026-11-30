@@ -52,7 +52,8 @@
      * Nœud. Formes : circle (r), keys (liste de clés, cellW, h), box (w, h),
      * cell (w, h), dot (r). Champs optionnels : label, sub (sous le nœud),
      * top (au-dessus), badge (pastille), cls (classes CSS), enter ({x, y} :
-     * position d'apparition), keyCls (classes par clé).
+     * position d'apparition), keyCls (classes par clé), back (dessiné sous les
+     * autres nœuds même s'il apparaît plus tard).
      */
     node(id, spec) {
       const n = Object.assign({ shape: 'circle' }, spec, { id: String(id), type: 'node' });

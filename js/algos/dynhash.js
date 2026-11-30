@@ -39,7 +39,7 @@
       'dynhash.notInPage': '{x} n’est pas dans la page : {x} est absent.',
       'dynhash.inPageFound': '{x} est dans la page : présent.',
       'dynhash.removed': '{x} est retiré de la page.',
-      'dynhash.merge': 'La page et sa sœur tiennent dans une seule page ({n} ≤ C = {c}) : on les fusionne, leur père devient une feuille.',
+      'dynhash.merge': 'La page et sa sœur tiennent dans une seule page ({n} ≤ C = {c}) : on les fusionne, leur parent devient une feuille.',
       'dynhash.noMerge': 'Pas de fusion possible : la page sœur n’est pas une feuille ou les deux pages dépassent C.',
       'dynhash.vide': 'vide',
       'dynhash.overflowLbl': 'débordement',
@@ -306,7 +306,7 @@
         .sort();
     }
 
-    /** Structure (pour les tests) : feuille = clés de la page, nœud = [fils 0, fils 1]. */
+    /** Structure (pour les tests) : feuille = clés de la page, nœud = [enfant 0, enfant 1]. */
     shape(n) {
       n = n || this.s.root;
       return n.kids ? [this.shape(n.kids[0]), this.shape(n.kids[1])] : n.keys.map((e) => e.key).join('');
@@ -427,7 +427,7 @@
         '    b = h(x)                    # suite de bits',
         '    n, i = Racine(I), 1',
         '    while not EstFeuille(n):    # on suit les bits',
-        '        n = Fils(n, b[i]); i = i + 1',
+        '        n = Enfant(n, b[i]); i = i + 1',
         '    P = Page(n); Ajouter(x, P)',
         '    while Taille(P) > C:        # la page deborde',
         '        if i > len(b): ChainerDebordement(P); break',
@@ -445,7 +445,7 @@
         '    b = h(x)',
         '    n, i = Racine(I), 1',
         '    while not EstFeuille(n):',
-        '        n = Fils(n, b[i]); i = i + 1',
+        '        n = Enfant(n, b[i]); i = i + 1',
         '    return x in Page(n)         # un seul acces disque',
       ],
     },
@@ -458,8 +458,8 @@
         '    Retirer(x, Page(n))',
         '    # fusion avec la page soeur si les deux tiennent dans une page',
         '    while Soeur(n) est une feuille and |Page(n)| + |Page(Soeur(n))| <= C:',
-        '        Remplacer(Pere(n), Feuille(Page(n) + Page(Soeur(n))))',
-        '        n = Pere(n)',
+        '        Remplacer(Parent(n), Feuille(Page(n) + Page(Soeur(n))))',
+        '        n = Parent(n)',
       ],
     },
   };

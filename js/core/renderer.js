@@ -196,6 +196,7 @@
     create(item) {
       const parent = { node: this.gN, edge: this.gE, text: this.gT, ring: this.gR }[item.type];
       const g = el('g', {}, parent);
+      if (item.back) parent.insertBefore(g, parent.firstChild);
       return { id: item.id, type: item.type, g, sig: null };
     }
 

@@ -90,8 +90,8 @@
         `File construite : ${DT.i18n.resolve(p.f)}, avec ${plural(p.c, 'comparaison')} = n − ν(n) = ${p.n} − ${p.v}.`,
       'binomial.decFound': '{x} est trouvé (accès direct au nœud supposé).',
       'binomial.decSet': 'Sa clé devient {y} : elle doit éventuellement remonter.',
-      'binomial.decSwap': '{y} < {z}, clé de son père : on les échange.',
-      'binomial.decStop': '{y} > {z}, clé de son père : le tournoi est de nouveau croissant.',
+      'binomial.decSwap': '{y} < {z}, clé de son parent : on les échange.',
+      'binomial.decStop': '{y} > {z}, clé de son parent : le tournoi est de nouveau croissant.',
       'binomial.decRoot': '{y} est à la racine de son tournoi : terminé.',
     },
     en: {
@@ -755,9 +755,9 @@
         'def DiminuerCle(x, v):',
         '    """Noeud * cle -> None   (acces direct au noeud x, v < cle(x))"""',
         '    x.cle = v',
-        '    while x.pere is not None and x.cle < x.pere.cle:',
-        '        Echange(x, x.pere)    # echange des cles avec le pere',
-        '        x = x.pere',
+        '    while x.parent is not None and x.cle < x.parent.cle:',
+        '        Echange(x, x.parent)    # echange des cles avec le parent',
+        '        x = x.parent',
       ],
     },
   };

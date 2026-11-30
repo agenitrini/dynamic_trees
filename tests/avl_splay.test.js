@@ -107,7 +107,7 @@ if (fs.existsSync(path.join(ROOT, 'js/algos/splay.js'))) {
     algo.check();
   });
 
-  test('splay : zig-zig = rotation au grand-père d’abord', () => {
+  test('splay : zig-zig = rotation au grand-parent d’abord', () => {
     const A = new DT.algos.splay();
     A.s.root = { id: 1, key: 3, left: { id: 2, key: 2, left: { id: 3, key: 1, left: null, right: null }, right: null }, right: null };
     A.s.nextId = 4;

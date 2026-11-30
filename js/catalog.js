@@ -198,7 +198,7 @@
         en: 'A <b>binomial tournament</b> T<sub>k</sub> is a binomial tree B<sub>k</sub> (2<sup>k</sup> nodes) labelled in increasing order. A <b>binomial queue</b> BQ<sub>n</sub> holds a tournament T<sub>k</sub> for each 1-bit of n. Merging two tournaments of the same size T<sub>k</sub> ∪ T′<sub>k</sub> → T<sub>k+1</sub> costs one comparison.',
       },
       details: {
-        fr: '<b>Ajout</b> : union avec FB<sub>1</sub>. <b>Suppression du minimum</b> : décapiter le tournoi de racine minimale (T<sub>k</sub> → ⟨T<sub>k−1</sub>, …, T<sub>0</sub>⟩) puis faire l’union. <b>Diminuer une clé</b> : échanger avec le père tant que nécessaire.',
+        fr: '<b>Ajout</b> : union avec FB<sub>1</sub>. <b>Suppression du minimum</b> : décapiter le tournoi de racine minimale (T<sub>k</sub> → ⟨T<sub>k−1</sub>, …, T<sub>0</sub>⟩) puis faire l’union. <b>Diminuer une clé</b> : échanger avec le parent tant que nécessaire.',
         en: '<b>Insert</b>: union with BQ<sub>1</sub>. <b>Extract-min</b>: behead the tournament with the minimal root (T<sub>k</sub> → ⟨T<sub>k−1</sub>, …, T<sub>0</sub>⟩) and take the union. <b>Decrease-key</b>: swap with the parent while needed.',
       },
       costs: [

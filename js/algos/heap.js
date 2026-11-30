@@ -35,8 +35,8 @@
       'heap.array': 'tableau',
       'heap.emptyHeap': 'Tas vide.',
       'heap.append': '{x} est placé en dernière position (indice {i}), à la première place libre du dernier niveau.',
-      'heap.upSwap': '{x} < {y}, son père (indice {j}) : on les échange.',
-      'heap.upStop': '{x} ≥ {y}, son père : l’arbre est de nouveau étiqueté de façon croissante.',
+      'heap.upSwap': '{x} < {y}, son parent (indice {j}) : on les échange.',
+      'heap.upStop': '{x} ≥ {y}, son parent : l’arbre est de nouveau étiqueté de façon croissante.',
       'heap.upRoot': '{x} est arrivé à la racine : c’est le nouveau minimum.',
       'heap.empty': 'Le tas est vide : pas de minimum à supprimer.',
       'heap.min': 'Le minimum {x} est à la racine (indice 0).',
@@ -360,7 +360,7 @@
       const y = (L.maxDepth + 1) * 68 + 34;
       const x0 = -((n - 1) / 2) * cw;
       for (let i = 0; i < n; i++) {
-        S.node('cell' + i, { shape: 'cell', x: x0 + i * cw, y, w: cw, h: 40, label: '', cls: 'plain', sub: String(i) });
+        S.node('cell' + i, { shape: 'cell', x: x0 + i * cw, y, w: cw, h: 40, label: '', cls: 'plain', sub: String(i), back: true });
       }
       for (let i = 0; i < n; i++) {
         S.node('a' + a[i].id, { shape: 'box', x: x0 + i * cw, y, w: cw - 14, h: 28, label: a[i].key });
